@@ -1,10 +1,24 @@
+import fs from "node:fs";
+import path from "node:path";
 import { ImageResponse } from "next/og";
 
 export const alt = "Rohit Verma — Software Engineer & Mobile App Developer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
+function getAvatarDataUri(): string | null {
+  try {
+    const filePath = path.join(process.cwd(), "public", "images", "avatar.png");
+    const buffer = fs.readFileSync(filePath);
+    return `data:image/png;base64,${buffer.toString("base64")}`;
+  } catch {
+    return null;
+  }
+}
+
 export default function OpenGraphImage() {
+  const avatarDataUri = getAvatarDataUri();
+
   return new ImageResponse(
     (
       <div
@@ -25,21 +39,38 @@ export default function OpenGraphImage() {
           style={{
             display: "flex",
             alignItems: "center",
-            gap: "12px",
+            gap: "16px",
             fontSize: "20px",
             letterSpacing: "0.1em",
             textTransform: "uppercase",
             color: "#5C5C5C",
           }}
         >
-          <div
-            style={{
-              width: "12px",
-              height: "12px",
-              borderRadius: "9999px",
-              backgroundColor: "#4668D6",
-            }}
-          />
+          {avatarDataUri ? (
+            <img
+              src={avatarDataUri}
+              alt=""
+              width={44}
+              height={44}
+              style={{
+                width: "44px",
+                height: "44px",
+                borderRadius: "9999px",
+                objectFit: "cover",
+                objectPosition: "top",
+                border: "2px solid #D0D0CC",
+              }}
+            />
+          ) : (
+            <div
+              style={{
+                width: "12px",
+                height: "12px",
+                borderRadius: "9999px",
+                backgroundColor: "#4668D6",
+              }}
+            />
+          )}
           <span>Rohit Verma</span>
         </div>
 
