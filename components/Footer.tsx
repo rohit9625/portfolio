@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { siteConfig } from "@/data/site";
 import { Container } from "@/components/Container";
+import { WordmarkAvatar } from "@/components/WordmarkAvatar";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -13,10 +14,10 @@ export function Footer() {
           <div className="md:col-span-5">
             <Link
               href="/"
-              className="inline-flex items-center gap-2 text-base font-semibold tracking-[-0.02em] text-foreground"
+              className="inline-flex items-center gap-2.5 text-base font-semibold tracking-[-0.02em] text-foreground"
             >
-              <span aria-hidden="true" className="h-2 w-2 rounded-full bg-accent" />
-              {siteConfig.wordmark}
+              <WordmarkAvatar size={36} />
+              <span>{siteConfig.wordmark}</span>
             </Link>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted">
               Software engineer focused on native Android, React Native, and the

@@ -7,6 +7,7 @@ import { Menu, X } from "lucide-react";
 import { siteConfig } from "@/data/site";
 import { cn } from "@/lib/utils";
 import { Container } from "@/components/Container";
+import { WordmarkAvatar } from "@/components/WordmarkAvatar";
 
 export function Navigation() {
   const pathname = usePathname();
@@ -61,10 +62,7 @@ export function Navigation() {
             href="/"
             className="inline-flex shrink-0 items-center gap-2.5 text-[0.95rem] font-semibold tracking-[-0.02em] text-foreground transition-colors hover:text-accent"
           >
-            <span
-              aria-hidden="true"
-              className="h-2 w-2 rounded-full bg-accent"
-            />
+            <WordmarkAvatar size={48} />
             <span>{siteConfig.wordmark}</span>
           </Link>
 
