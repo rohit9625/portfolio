@@ -1,0 +1,198 @@
+import type {
+  OpenSourceContribution,
+  OpenSourceRepository,
+} from "@/types/portfolio";
+
+export const openSourceRepositories: OpenSourceRepository[] = [
+  {
+    id: "wikimedia-commons",
+    name: "commons-app/apps-android-commons",
+    displayName: "Wikimedia Commons Android",
+    url: "https://github.com/commons-app/apps-android-commons",
+    role: "Collaborator & Contributor",
+    description:
+      "The official open-source Android app for Wikimedia Commons. Contributions span SDK upgrades, 16KB native library alignment, edge-to-edge UI compatibility, lifecycle fixes, and ongoing review collaboration.",
+    mergedCountFallback: 38,
+    technologies: ["Kotlin", "Java", "Android SDK", "Gradle"],
+    highlights: [
+      "Migrated target and compile SDK to API 35 and API 36 with OnBackPressedDispatcher adoption.",
+      "Updated native dependencies for 16KB page-size compatibility on newer Android devices.",
+      "Fixed lifecycle leaks, upload keyboard issues, status bar contrast, and backward compatibility bugs.",
+    ],
+  },
+  {
+    id: "expensify-app",
+    name: "Expensify/App",
+    displayName: "Expensify",
+    url: "https://github.com/Expensify/App",
+    role: "Contributor",
+    description:
+      "Expensify's cross-platform React Native, TypeScript, and web application. Contributions focus on diagnosing subtle state bugs, crashes, offline sync issues, and event timing regressions across platforms.",
+    mergedCountFallback: 18,
+    technologies: ["React Native", "TypeScript", "JavaScript", "Onyx"],
+    highlights: [
+      "Fixed fetch/XHR event scheduling to use the microtask queue for predictable async ordering.",
+      "Resolved offline expense duplication and workspace bank account state sync bugs in Onyx.",
+      "Fixed participant search crashes, keyboard dismissal sequencing, and missing viewState logging.",
+    ],
+  },
+];
+
+export const fallbackContributions: OpenSourceContribution[] = [
+  {
+    id: "commons-6868",
+    repository: "commons-app/apps-android-commons",
+    repositoryUrl: "https://github.com/commons-app/apps-android-commons",
+    prNumber: 6868,
+    title: "chore: bump target and compile SDK to API level 36",
+    url: "https://github.com/commons-app/apps-android-commons/pull/6868",
+    status: "Merged",
+    mergedAt: "2026-04-24",
+    summary:
+      "Upgraded target/compile SDK to API 36 and replaced deprecated onBackPressed and KEYCODE_BACK handling with onBackPressedDispatcher.",
+    technologies: ["Android SDK", "Kotlin", "Java", "Gradle"],
+  },
+  {
+    id: "expensify-94399",
+    repository: "Expensify/App",
+    repositoryUrl: "https://github.com/Expensify/App",
+    prNumber: 94399,
+    title: "fix: use microtask queue for whatwg-fetch XHR events",
+    url: "https://github.com/Expensify/App/pull/94399",
+    status: "Merged",
+    mergedAt: "2026-07-06",
+    summary:
+      "Scheduled whatwg-fetch XHR event dispatching through the microtask queue to prevent event ordering issues across clients.",
+    technologies: ["React Native", "TypeScript", "Networking"],
+  },
+  {
+    id: "commons-6572",
+    repository: "commons-app/apps-android-commons",
+    repositoryUrl: "https://github.com/commons-app/apps-android-commons",
+    prNumber: 6572,
+    title: "fix: status bar icons not visible on view image screen",
+    url: "https://github.com/commons-app/apps-android-commons/pull/6572",
+    status: "Merged",
+    mergedAt: "2026-03-01",
+    summary:
+      "Corrected status bar icon contrast and appearance handling when viewing media items full-screen.",
+    technologies: ["Android UI", "Kotlin"],
+  },
+  {
+    id: "expensify-91504",
+    repository: "Expensify/App",
+    repositoryUrl: "https://github.com/Expensify/App",
+    prNumber: 91504,
+    title: "fix: crash when searching users on participants step",
+    url: "https://github.com/Expensify/App/pull/91504",
+    status: "Merged",
+    mergedAt: "2026-06-01",
+    summary:
+      "Prevented a runtime crash triggered when filtering users during the participants selection flow.",
+    technologies: ["React Native", "TypeScript"],
+  },
+  {
+    id: "commons-6445",
+    repository: "commons-app/apps-android-commons",
+    repositoryUrl: "https://github.com/commons-app/apps-android-commons",
+    prNumber: 6445,
+    title: "chore: upgrade native libraries for 16KB page size compatibility",
+    url: "https://github.com/commons-app/apps-android-commons/pull/6445",
+    status: "Merged",
+    mergedAt: "2025-10-08",
+    summary:
+      "Updated native library dependencies so the app meets Android 16KB memory page-size alignment requirements.",
+    technologies: ["Gradle", "Android NDK", "Dependencies"],
+  },
+  {
+    id: "expensify-84303",
+    repository: "Expensify/App",
+    repositoryUrl: "https://github.com/Expensify/App",
+    prNumber: 84303,
+    title: "fix(react-native): log soft exception for missing viewState",
+    url: "https://github.com/Expensify/App/pull/84303",
+    status: "Merged",
+    mergedAt: "2026-03-12",
+    summary:
+      "Added defensive soft-exception logging when a React Native viewState lookup returns missing state.",
+    technologies: ["React Native", "Diagnostics"],
+  },
+  {
+    id: "commons-6483",
+    repository: "commons-app/apps-android-commons",
+    repositoryUrl: "https://github.com/commons-app/apps-android-commons",
+    prNumber: 6483,
+    title: "fix: remove location manager and update listener on pause",
+    url: "https://github.com/commons-app/apps-android-commons/pull/6483",
+    status: "Merged",
+    mergedAt: "2025-10-11",
+    summary:
+      "Cleaned up location manager references and update listeners inside onPause to avoid unnecessary updates and leaks.",
+    technologies: ["Android Lifecycle", "Kotlin", "Java"],
+  },
+  {
+    id: "expensify-80417",
+    repository: "Expensify/App",
+    repositoryUrl: "https://github.com/Expensify/App",
+    prNumber: 80417,
+    title: "fix: three expenses appears when deleted one of the two-splits offline",
+    url: "https://github.com/Expensify/App/pull/80417",
+    status: "Merged",
+    mergedAt: "2026-02-03",
+    summary:
+      "Fixed an offline Onyx state update issue where deleting one split expense caused duplicate entries to render.",
+    technologies: ["React Native", "TypeScript", "Onyx"],
+  },
+  {
+    id: "commons-6393",
+    repository: "commons-app/apps-android-commons",
+    repositoryUrl: "https://github.com/commons-app/apps-android-commons",
+    prNumber: 6393,
+    title: "Bump target sdk to API 35 and make the app UI compatible with edge to edge",
+    url: "https://github.com/commons-app/apps-android-commons/pull/6393",
+    status: "Merged",
+    mergedAt: "2025-08-23",
+    summary:
+      "Migrated target SDK to API 35 and adjusted window insets and screens for edge-to-edge rendering.",
+    technologies: ["Android SDK", "Edge-to-Edge", "Kotlin", "XML"],
+  },
+  {
+    id: "expensify-79577",
+    repository: "Expensify/App",
+    repositoryUrl: "https://github.com/Expensify/App",
+    prNumber: 79577,
+    title: "fix: bank account not shown after added to workspace until page refresh",
+    url: "https://github.com/Expensify/App/pull/79577",
+    status: "Merged",
+    mergedAt: "2026-02-06",
+    summary:
+      "Updated workspace state synchronization so newly added bank accounts appear immediately without requiring a full refresh.",
+    technologies: ["React Native", "TypeScript", "State Management"],
+  },
+  {
+    id: "commons-6418",
+    repository: "commons-app/apps-android-commons",
+    repositoryUrl: "https://github.com/commons-app/apps-android-commons",
+    prNumber: 6418,
+    title: "Fix: enable H/W acceleration for UploadActivity to resolve keyboard not showing on Upload Screen",
+    url: "https://github.com/commons-app/apps-android-commons/pull/6418",
+    status: "Merged",
+    mergedAt: "2025-09-06",
+    summary:
+      "Re-enabled hardware acceleration on UploadActivity so the soft keyboard reliably opens on the upload flow.",
+    technologies: ["Android Manifest", "Upload Flow"],
+  },
+  {
+    id: "expensify-79281",
+    repository: "Expensify/App",
+    repositoryUrl: "https://github.com/Expensify/App",
+    prNumber: 79281,
+    title: "fix: dismiss keyboard before showing emoji picker via EmojiPickerButton",
+    url: "https://github.com/Expensify/App/pull/79281",
+    status: "Merged",
+    mergedAt: "2026-01-14",
+    summary:
+      "Sequenced keyboard dismissal before displaying the emoji picker to eliminate overlapping input panels.",
+    technologies: ["React Native", "Mobile UX"],
+  },
+];

@@ -1,6 +1,6 @@
 # Rohit Verma — Engineering Portfolio
 
-Personal portfolio built with Next.js (App Router), TypeScript, Tailwind CSS, Framer Motion, Lucide React, Zod, and Resend.
+Personal portfolio built with Next.js (App Router), TypeScript, Tailwind CSS, Framer Motion, Lucide React, Zod, and Nodemailer (Gmail SMTP).
 
 ## Routes
 
@@ -10,25 +10,34 @@ Personal portfolio built with Next.js (App Router), TypeScript, Tailwind CSS, Fr
 - `/experience` — Freelance experience timeline, Wikimedia Commons Android highlight, and education
 - `/open-source` — Live-synced GitHub contribution ledger (with 1-hour ISR caching and curated static fallback)
 - `/about` — Engineering background, education, and open-source involvement
-- `/contact` — Server-validated contact form (`POST /api/contact`) with Zod, honeypot spam guard, IP rate limiting, and Resend delivery
+- `/contact` — Server-validated contact form (`POST /api/contact`) with Zod, honeypot spam guard, IP rate limiting, and Gmail SMTP delivery
 
-## Environment Variables
+## Gmail SMTP Setup
 
-Copy `.env.example` to `.env.local` and fill in values as needed:
+1. Enable **2-Step Verification** on your Google Account.
+2. Create an **App Password** at [myaccount.google.com/apppasswords](https://myaccount.google.com/apppasswords) (select Mail / Portfolio).
+3. Copy `.env.example` to `.env.local` (or update your existing `.env`) and set:
 
-```bash
-RESEND_API_KEY=re_...
-CONTACT_TO_EMAIL=you@yourdomain.com
-CONTACT_FROM_EMAIL="Portfolio Contact <contact@yourdomain.com>"
-NEXT_PUBLIC_CONTACT_EMAIL=you@yourdomain.com
+```env
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=465
+SMTP_SECURE=true
+SMTP_USER=your-address@gmail.com
+SMTP_PASS=your-16-char-app-password
+# Optional: both default to SMTP_USER
+CONTACT_TO_EMAIL=your-address@gmail.com
+CONTACT_FROM_EMAIL=your-address@gmail.com
+
+NEXT_PUBLIC_CONTACT_EMAIL=your-address@gmail.com
 NEXT_PUBLIC_SITE_URL=https://your-domain.com
 # Optional: raises GitHub API rate limit on /open-source
 GITHUB_TOKEN=
 ```
 
-If `RESEND_API_KEY` or `CONTACT_TO_EMAIL` are not configured, `/api/contact` returns HTTP `503` with a clear configuration message rather than faking delivery.
-
-If `NEXT_PUBLIC_CONTACT_EMAIL` is unset, the Contact page renders `[ADD PROFESSIONAL EMAIL]`.
+- Spaces inside a Google App Password are stripped automatically when using `smtp.gmail.com`.
+- Alternatively, you can use `SMTP_PORT=587` with `SMTP_SECURE=false` (STARTTLS is enforced automatically).
+- If `SMTP_USER` or `SMTP_PASS` are unset, `/api/contact` returns HTTP `503` rather than faking delivery.
+- If `NEXT_PUBLIC_CONTACT_EMAIL` is unset, the Contact page renders `[ADD PROFESSIONAL EMAIL]`.
 
 ## Replacing Project Screenshots
 
@@ -42,16 +51,11 @@ Pages check whether each referenced file exists in `public/images/projects/`. Un
 - `public/images/projects/wikimedia-commons-cover.webp`
 - `public/images/projects/expensify-cover.webp`
 
-## Local Development
+## Local Development & Verification
 
 ```bash
 npm install
 npm run dev
-```
-
-## Verification
-
-```bash
 npx tsc --noEmit
 npm run lint
 npm run build
@@ -59,4 +63,4 @@ npm run build
 
 ## Deployment
 
-Deploy directly to Vercel. Configure the environment variables from `.env.example` in the Vercel project settings.
+Deploy directly to Vercel and configure all required environment variables in the Vercel project settings.
